@@ -2,6 +2,14 @@
 
 All notable changes to SiteShifter. Versions follow [Semantic Versioning](https://semver.org/); until 1.0 a minor version may change how things work.
 
+## Unreleased
+
+- Ready for public use: README in English and Turkish, contributing guide, security policy, issue templates.
+- WordPress plugin: `uninstall.php` removes settings, the clean-up schedule and stored sign-ins and clone keys; packages and undo backups are kept.
+- Fixed: the built plugin had `includes/Cloud/Client.php` and `client.php` side by side, so on Windows and macOS one overwrote the other when the zip was unpacked.
+- readme.txt: external services and privacy sections, tested up to WordPress 7.1.
+- CI runs the WordPress Plugin Check on every change.
+
 ## 0.3.0 (2026-12-04)
 
 - Google Drive: keep packages in your own Drive and bring them into another site.

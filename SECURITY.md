@@ -15,5 +15,7 @@ You will get an answer within 7 days. A fix is released as soon as it is ready, 
 ## Things to know when using SiteShifter
 
 - A package contains the whole database (including password hashes) and `wp-config.php`. Keep it private and delete it after use.
-- Delete `installer.php` from the server when the move is finished.
+- Import only packages you made yourself or got from someone you trust. A package carries plugins, themes and a database, so a hostile package can take over the site it is imported into, like installing an unknown plugin.
+- `installer.php` belongs to the first browser that opens it and stops working 6 hours after upload. On a server other people can reach before you, set `SITESHIFTER_PASSWORD` at the top of the file before uploading it.
+- Delete `installer.php` from the server when the move is finished. The clean-up button on the installer's last screen deletes it with its work files.
 - Transfer links last 30 minutes and clone keys 24 hours. Revoke a clone key you no longer need.
