@@ -2,7 +2,7 @@
 
 All notable changes to SiteShifter. Versions follow [Semantic Versioning](https://semver.org/); until 1.0 a minor version may change how things work.
 
-## Unreleased
+## 0.3.1 (2026-12-04)
 
 - Ready for public use: README in English and Turkish, contributing guide, security policy, issue templates.
 - WordPress plugin: `uninstall.php` removes settings, the clean-up schedule and stored sign-ins and clone keys; packages and undo backups are kept.

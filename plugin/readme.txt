@@ -4,7 +4,7 @@ Tags: migration, backup, move site, change domain, search replace
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,11 @@ Deleting the plugin removes its settings, its scheduled clean-up and the stored 
 No. A package contains your database (including password hashes) and wp-config.php. Keep it private and delete it after use.
 
 == Changelog ==
+
+= 0.3.1 =
+* Fixed: on Windows and macOS one of two Google Drive client files overwrote the other when the zip was unpacked.
+* Deleting the plugin removes its settings, schedule, Google sign-in and clone keys; packages and undo backups are kept.
+* External services and privacy sections, tested up to WordPress 7.1.
 
 = 0.3.0 =
 * Google Drive: keep packages in your own Drive and bring them into another site.
