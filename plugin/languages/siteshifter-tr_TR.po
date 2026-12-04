@@ -47,6 +47,15 @@ msgstr "Erişime izin verilmedi. Yeniden deneyebilirsiniz."
 msgid "Active"
 msgstr "Etkin"
 
+msgid "Address change"
+msgstr "Adres değişikliği"
+
+msgid "Address changes, imports, copies and packages made on this site, newest first. Where the old address is still found, the list shows the table and column."
+msgstr "Bu sitede yapılan adres değişiklikleri, içe aktarmalar, kopyalamalar ve paketler, en yenisi üstte. Eski adres hâlâ bir yerde geçiyorsa liste tabloyu ve sütunu gösterir."
+
+msgid "Address scheme"
+msgstr "Adres şeması"
+
 #: plugin/includes/Admin/Menu.php
 msgid "Advanced: use my own Google OAuth client"
 msgstr "Gelişmiş: kendi Google OAuth istemcimi kullan"
@@ -79,6 +88,9 @@ msgstr "Barındırma firmanızdan klasörü open_basedir listesine eklemesini is
 msgid "Backup deleted"
 msgstr "Yedek silindi"
 
+msgid "Blocker"
+msgstr "Engel"
+
 #: plugin/includes/Admin/Menu.php
 msgid "Bring to this site"
 msgstr "Bu siteye getir"
@@ -87,6 +99,9 @@ msgstr "Bu siteye getir"
 msgid "Cancel"
 msgstr "Vazgeç"
 
+msgid "Cancelled"
+msgstr "İptal edildi"
+
 #: plugin/includes/Admin/Menu.php
 msgid "Change address"
 msgstr "Adres değiştir"
@@ -94,6 +109,9 @@ msgstr "Adres değiştir"
 #: plugin/includes/Admin/Menu.php
 msgid "Changes the site address in the database (including serialized data, Elementor, ACF and WPML values). A full database backup is taken first so you can undo it."
 msgstr "Site adresini veritabanında değiştirir (serileştirilmiş veri, Elementor, ACF ve WPML değerleri dahil). Geri alabilmeniz için önce tam veritabanı yedeği alınır."
+
+msgid "Character set"
+msgstr "Karakter kümesi"
 
 #: plugin/includes/Admin/Menu.php
 msgid "Check"
@@ -216,6 +234,9 @@ msgstr "Yine de devam et"
 msgid "Copy another site into this one"
 msgstr "Başka bir siteyi buraya kopyala"
 
+msgid "Copy from another site"
+msgstr "Başka siteden kopyalama"
+
 #: plugin/includes/Admin/ScopeText.php
 msgid "Copy wp-content/uploads to the new site yourself (SFTP or rsync), then run the import check again."
 msgstr "wp-content/uploads klasörünü yeni siteye kendiniz kopyalayın (SFTP veya rsync), sonra içe aktarma kontrolünü yeniden çalıştırın."
@@ -251,6 +272,18 @@ msgstr "Özel: içerik türlerini ve bölümleri seçin"
 #: plugin/includes/Admin/ScopeText.php
 msgid "Data that plugins keep in their own tables (forms, orders, bookings) is not packed."
 msgstr "Eklentilerin kendi tablolarında tuttuğu veriler (formlar, siparişler, rezervasyonlar) pakete eklenmez."
+
+msgid "Database connection"
+msgstr "Veritabanı bağlantısı"
+
+msgid "Database privileges"
+msgstr "Veritabanı yetkileri"
+
+msgid "Database server"
+msgstr "Veritabanı sunucusu"
+
+msgid "Date"
+msgstr "Tarih"
 
 #: plugin/includes/Admin/Menu.php
 msgid "Delete from Google Drive"
@@ -288,6 +321,12 @@ msgstr "Bu paket Google Drive'dan silinsin mi? Drive çöp kutusuna gider."
 msgid "Deleted."
 msgstr "Silindi."
 
+msgid "Details"
+msgstr "Ayrıntılar"
+
+msgid "Different SiteShifter versions"
+msgstr "Farklı SiteShifter sürümleri"
+
 #: plugin/includes/Admin/Menu.php
 msgid "Disconnect"
 msgstr "Bağlantıyı kes"
@@ -295,6 +334,15 @@ msgstr "Bağlantıyı kes"
 #: plugin/includes/Admin/Menu.php
 msgid "Disconnect Google Drive from this site? Packages already in Drive stay there."
 msgstr "Google Drive bu siteden ayrılsın mı? Drive'daki paketler orada kalır."
+
+msgid "Disk space"
+msgstr "Disk alanı"
+
+msgid "Domain DNS"
+msgstr "Alan adı DNS"
+
+msgid "Domain-bound services"
+msgstr "Alan adına bağlı hizmetler"
 
 #. translators: %d: number of database rows
 #: plugin/includes/Admin/Menu.php
@@ -317,6 +365,12 @@ msgstr "Her şey"
 #: plugin/includes/Admin/Menu.php
 msgid "Everything (the whole site)"
 msgstr "Her şey (tüm site)"
+
+msgid "Existing WordPress"
+msgstr "Mevcut WordPress"
+
+msgid "Existing tables"
+msgstr "Mevcut tablolar"
 
 #: plugin/includes/Admin/Menu.php
 msgid "Expired"
@@ -356,9 +410,15 @@ msgstr "Paketi getir"
 msgid "Files"
 msgstr "Dosyalar"
 
+msgid "Finished"
+msgstr "Bitti"
+
 #: plugin/includes/Admin/Menu.php
 msgid "Finished."
 msgstr "Bitti."
+
+msgid "Folder permissions"
+msgstr "Klasör izinleri"
 
 #: plugin/includes/Admin/Menu.php
 msgid "Forget this key"
@@ -392,6 +452,12 @@ msgstr "Google Drive"
 msgid "Grant the database user ALL PRIVILEGES on this database (CREATE, DROP, ALTER, INSERT, SELECT, UPDATE, DELETE, LOCK TABLES), then resume."
 msgstr "Veritabanı kullanıcısına bu veritabanında TÜM YETKİLERİ verin (CREATE, DROP, ALTER, INSERT, SELECT, UPDATE, DELETE, LOCK TABLES), sonra devam edin."
 
+msgid "Hard-coded paths"
+msgstr "Sabit yazılmış yollar"
+
+msgid "History"
+msgstr "Geçmiş"
+
 #: plugin/includes/Admin/Menu.php
 msgid "I understand: this replaces the database, the themes, the plugins and the uploads of this site with the package. The current data is kept so I can undo it."
 msgstr "Anlıyorum: bu işlem sitenin veritabanını, temalarını, eklentilerini ve yüklemelerini paketle değiştirir. Geri alabilmem için mevcut veri saklanır."
@@ -415,6 +481,9 @@ msgstr "Bu sitedeki içe aktarmalar"
 #: plugin/includes/Admin/ScopeText.php
 msgid "Include them if you need that data on the new site."
 msgstr "Bu veriye yeni sitede ihtiyacınız varsa ekleyin."
+
+msgid "Info"
+msgstr "Bilgi"
 
 #: plugin/includes/Admin/Menu.php
 msgid "Interrupted while switching"
@@ -472,6 +541,12 @@ msgstr "Birleştirme sonucu (dosyalar işleme göre, sonra veritabanı sayılar�
 msgid "Merge: keep what is on this site, add what is new, and decide conflicts below."
 msgstr "Birleştir: bu sitedekini koru, yeniyi ekle, çakışmaları aşağıdan belirle."
 
+msgid "Multisite"
+msgstr "Çoklu site"
+
+msgid "Multisite package"
+msgstr "Çoklu site paketi"
+
 #: plugin/includes/Admin/Menu.php
 msgid "Name"
 msgstr "Ad"
@@ -479,6 +554,9 @@ msgstr "Ad"
 #: plugin/includes/Admin/Menu.php
 msgid "New address"
 msgstr "Yeni adres"
+
+msgid "No"
+msgstr "Hayır"
 
 #: plugin/includes/Admin/Menu.php
 msgid "No clone keys yet."
@@ -488,9 +566,18 @@ msgstr "Henüz klon anahtarı yok."
 msgid "No packages have been uploaded yet."
 msgstr "Henüz paket yüklenmedi."
 
+msgid "Not a SiteShifter package"
+msgstr "SiteShifter paketi değil"
+
+msgid "Nothing has been done on this site yet."
+msgstr "Bu sitede henüz bir işlem yapılmadı."
+
 #: plugin/includes/Admin/ProblemText.php
 msgid "Nothing is lost: the job continues from where it stopped. If it repeats, ask your host to raise max_execution_time."
 msgstr "Hiçbir şey kaybolmaz: iş kaldığı yerden devam eder. Tekrarlarsa barındırma firmanızdan max_execution_time değerini artırmasını isteyin."
+
+msgid "OK"
+msgstr "Tamam"
 
 #: plugin/includes/Admin/Menu.php
 msgid "Only needed if you prefer your own Google Cloud project. Create an OAuth client of type \"TVs and Limited Input devices\" with the Google Drive API enabled. Saving disconnects the current connection."
@@ -516,6 +603,12 @@ msgstr "Diğer yazı türleri ve bunların özel alanları ile kategori bağlant
 msgid "PHP is not allowed to use that folder (open_basedir)"
 msgstr "PHP'nin bu klasörü kullanmasına izin yok (open_basedir)"
 
+msgid "PHP major version change"
+msgstr "PHP ana sürüm değişikliği"
+
+msgid "PHP memory"
+msgstr "PHP belleği"
+
 #: plugin/includes/Admin/ProblemText.php
 msgid "PHP ran out of memory"
 msgstr "PHP belleği tükendi"
@@ -523,6 +616,18 @@ msgstr "PHP belleği tükendi"
 #: plugin/includes/Admin/ProblemText.php
 msgid "PHP stopped the request because it took too long"
 msgstr "PHP, çok uzun sürdüğü için isteği durdurdu"
+
+msgid "PHP version"
+msgstr "PHP sürümü"
+
+msgid "Package"
+msgstr "Paket"
+
+msgid "Package description unreadable"
+msgstr "Paket açıklaması okunamıyor"
+
+msgid "Package file"
+msgstr "Paket dosyası"
 
 #: plugin/includes/Admin/Menu.php
 #, php-format
@@ -589,6 +694,9 @@ msgstr "Eklenti veri tabloları"
 msgid "Plugin data tables are not included"
 msgstr "Eklenti veri tabloları dahil değil"
 
+msgid "Plugin requirements"
+msgstr "Eklenti gereksinimleri"
+
 #: plugin/includes/Admin/Menu.php
 msgid "Plugins"
 msgstr "Eklentiler"
@@ -641,6 +749,9 @@ msgstr "Bu anahtar iptal edilsin mi? Onu kullanan site artık bu siteyi kopyalay
 msgid "Revoked"
 msgstr "İptal edildi"
 
+msgid "Rows"
+msgstr "Satır"
+
 #: plugin/includes/Admin/Menu.php
 msgid "Run checks"
 msgstr "Kontrolleri çalıştır"
@@ -648,6 +759,9 @@ msgstr "Kontrolleri çalıştır"
 #: plugin/includes/Admin/Menu.php
 msgid "Run server test"
 msgstr "Sunucu testini çalıştır"
+
+msgid "SSL certificate"
+msgstr "SSL sertifikası"
 
 #: plugin/includes/Admin/Menu.php
 msgid "Same media file in both"
@@ -705,9 +819,15 @@ msgstr "Yalnızca ayarlar"
 msgid "Settings only (the options table, no files)"
 msgstr "Yalnızca ayarlar (options tablosu, dosya yok)"
 
+msgid "Show where"
+msgstr "Nerede olduğunu göster"
+
 #: plugin/includes/Admin/Menu.php
 msgid "Sign in with your Google account and enter this code:"
 msgstr "Google hesabınızla giriş yapın ve bu kodu girin:"
+
+msgid "Site size"
+msgstr "Site boyutu"
 
 #: plugin/includes/Admin/Menu.php
 msgid "SiteShifter"
@@ -737,6 +857,9 @@ msgstr "Kaynak: WordPress %1$s, PHP %2$s, SiteShifter %3$s."
 msgid "Status"
 msgstr "Durum"
 
+msgid "Stopped"
+msgstr "Durdu"
+
 #: plugin/includes/Admin/Menu.php
 msgid "Structure only"
 msgstr "Yalnızca yapı"
@@ -748,6 +871,15 @@ msgstr "Yalnızca yapı: temalar, eklentiler, ayarlar, menüler ve şablonlar; i
 #: plugin/includes/Admin/Menu.php
 msgid "Suggest copying uploads by hand above"
 msgstr "Eşiğin üzerinde uploads'ı elle kopyalamayı öner"
+
+msgid "Table and column"
+msgstr "Tablo ve sütun"
+
+msgid "Table prefix"
+msgstr "Tablo öneki"
+
+msgid "Tables without the site prefix"
+msgstr "Site önekini kullanmayan tablolar"
 
 #: plugin/includes/Admin/Menu.php
 msgid "Technical detail:"
@@ -785,6 +917,9 @@ msgstr "Veritabanı kullanıcı adını veya parolayı reddetti"
 msgid "The database server could not be reached"
 msgstr "Veritabanı sunucusuna ulaşılamadı"
 
+msgid "The database still holds %1$s, but this site is opened at %2$s (some hosts, such as staging copies, do this). The new address below is filled in with the real one."
+msgstr "Veritabanında hâlâ %1$s kayıtlı, ama bu site %2$s adresinden açılıyor (staging kopyaları gibi bazı sunucular böyle yapar). Aşağıdaki yeni adres gerçek adresle dolduruldu."
+
 #: plugin/includes/Admin/ProblemText.php
 msgid "The database user lacks a permission"
 msgstr "Veritabanı kullanıcısının bir yetkisi eksik"
@@ -813,7 +948,6 @@ msgstr "Anahtar %s tarihine kadar geçerli."
 msgid "The message below says why and what to do. After fixing it, resume: the transfer continues from the last piece that arrived safely."
 msgstr "Aşağıdaki mesaj nedenini ve ne yapılacağını söylüyor. Sorunu giderdikten sonra devam ettirin: aktarım sağlam gelen son parçadan sürer."
 
-
 #: plugin/includes/Admin/ScopeText.php
 msgid "The new site keeps its own settings, menus and widgets."
 msgstr "Yeni site kendi ayarlarını, menülerini ve bileşenlerini korur."
@@ -837,6 +971,9 @@ msgstr "Eski adres hâlâ %d yerde geçiyor (sayfayı yeniledikten sonra Kontrol
 #, php-format
 msgid "The old address still appears in %d places."
 msgstr "Eski adres hâlâ %d yerde geçiyor."
+
+msgid "The old address still appears in %d places. Places that hold only e-mail addresses are usually meant to stay."
+msgstr "Eski adres hâlâ %d yerde geçiyor. Yalnızca e-posta adresi içeren yerler genellikle bilerek kalır."
 
 #: plugin/includes/Admin/Menu.php
 msgid "The package contains your database, including user password hashes and wp-config.php. Keep it private and delete it from this server after you have downloaded it."
@@ -871,6 +1008,9 @@ msgstr "Kaynak site https kullanmıyor. İstekler imzalı, ancak paket şifrelen
 #: plugin/includes/Admin/ProblemText.php
 msgid "The transfer could not go on"
 msgstr "Aktarım sürdürülemedi"
+
+msgid "The uploads folder is large"
+msgstr "Uploads klasörü büyük"
 
 #: plugin/includes/Admin/Menu.php
 msgid "The users of the package are now this site's users, so your login session has ended. Log in again at:"
@@ -924,9 +1064,15 @@ msgstr "Bu site, kaynak siteden bir paket oluşturmasını ister, paketi sağlam
 msgid "This site does not use https. Clone requests are signed, but the package would travel unencrypted: switch the site to https first if you can."
 msgstr "Bu site https kullanmıyor. Klon istekleri imzalı, ancak paket şifrelenmeden aktarılır; mümkünse önce siteyi https'e geçirin."
 
+msgid "Time limit"
+msgstr "Zaman sınırı"
+
 #: plugin/includes/Admin/Menu.php
 msgid "To move a site, connect the same Google account on both sites: upload here, then press \"Bring to this site\" on the other one."
 msgstr "Bir siteyi taşımak için iki sitede de aynı Google hesabını bağlayın: burada yükleyin, sonra diğer sitede \"Bu siteye getir\" düğmesine basın."
+
+msgid "Undo of an address change"
+msgstr "Adres değişikliğinin geri alınması"
 
 #: plugin/includes/Admin/Menu.php
 msgid "Undo: put the previous site back"
@@ -948,6 +1094,9 @@ msgstr "SiteShifter ile hazırlanmış bir paketi yükleyin (çok büyük sitele
 msgid "Upload a package to Google Drive"
 msgstr "Google Drive'a paket yükle"
 
+msgid "Upload limit"
+msgstr "Yükleme sınırı"
+
 #: plugin/includes/Admin/Menu.php
 msgid "Upload package"
 msgstr "Paketi yükle"
@@ -968,6 +1117,9 @@ msgstr "Google Drive'a yüklendi ve kontrol edildi."
 msgid "Uploading…"
 msgstr "Yükleniyor…"
 
+msgid "Uploads are not in this package"
+msgstr "Uploads bu pakette yok"
+
 #: plugin/includes/Admin/ScopeText.php
 msgid "Uploads are not included"
 msgstr "Yüklemeler dahil değil"
@@ -984,6 +1136,9 @@ msgstr "Kendi istemcimi kullan"
 msgid "Users"
 msgstr "Kullanıcılar"
 
+msgid "Users are not in this package"
+msgstr "Kullanıcılar bu pakette yok"
+
 #: plugin/includes/Admin/ScopeText.php
 msgid "Users are not included"
 msgstr "Kullanıcılar dahil değil"
@@ -996,6 +1151,18 @@ msgstr "Geçerlilik sonu"
 msgid "Waiting for your approval…"
 msgstr "Onayınız bekleniyor…"
 
+msgid "Warning"
+msgstr "Uyarı"
+
+msgid "Web server"
+msgstr "Web sunucusu"
+
+msgid "What"
+msgstr "İşlem"
+
+msgid "What an import would do"
+msgstr "İçe aktarma ne yapar"
+
 #: plugin/includes/Admin/Menu.php
 msgid "What to copy"
 msgstr "Neler kopyalanacak"
@@ -1004,9 +1171,15 @@ msgstr "Neler kopyalanacak"
 msgid "What to include"
 msgstr "Nelerin dahil edileceği"
 
+msgid "WordPress version"
+msgstr "WordPress sürümü"
+
 #: plugin/includes/Admin/Menu.php
 msgid "Writes and checks a 32 MB test file in small steps, the way a real export would. It shows whether long jobs can run on this host."
 msgstr "Gerçek bir dışa aktarma gibi, 32 MB'lık bir test dosyasını küçük adımlarla yazar ve kontrol eder. Uzun işlerin bu sunucuda çalışıp çalışamayacağını gösterir."
+
+msgid "Yes"
+msgstr "Evet"
 
 #: plugin/includes/Rest/Routes.php
 msgid "You do not have permission to download this file."
@@ -1015,6 +1188,9 @@ msgstr "Bu dosyayı indirme izniniz yok."
 #: plugin/includes/Admin/Menu.php
 msgid "You do not have permission to open this page."
 msgstr "Bu sayfayı açma izniniz yok."
+
+msgid "You will be signed out after the change: sign in again at the new address with the same user name and password."
+msgstr "Değişiklikten sonra oturumunuz kapanır: yeni adreste aynı kullanıcı adı ve parolayla yeniden giriş yapın."
 
 #: plugin/includes/Admin/Menu.php
 msgid "Your login session ends with the address change. Log in again at:"
@@ -1037,6 +1213,9 @@ msgstr "%s tarafından"
 #: plugin/includes/Admin/Menu.php
 msgid "days (0 = no limit)"
 msgstr "gün (0 = sınırsız)"
+
+msgid "e-mail addresses only"
+msgstr "yalnızca e-posta adresleri"
 
 #: plugin/includes/Admin/Menu.php
 msgid "every piece is checked"
@@ -1077,3 +1256,6 @@ msgstr "mevcut kullanıcıyı kullan"
 #: plugin/includes/Admin/Menu.php
 msgid "use the newer version"
 msgstr "yeni sürümü kullan"
+
+msgid "www / non-www"
+msgstr "www / www'siz"

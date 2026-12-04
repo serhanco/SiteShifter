@@ -88,6 +88,7 @@ class Routes
             '/incoming/(?P<id>[a-f0-9]{32})/check' => ['POST', 'import_check', $idArg],
             '/packages/delete' => ['POST', 'delete_many', []],
             '/retention' => ['POST', 'retention', []],
+            '/history' => ['POST', 'history', []],
             '/jobs/(?P<id>[a-f0-9]{32})' => ['GET', 'status', $idArg],
             '/jobs/(?P<id>[a-f0-9]{32})/step' => ['POST', 'step', $idArg],
             '/jobs/(?P<id>[a-f0-9]{32})/resume' => ['POST', 'resume', $idArg],
@@ -165,7 +166,7 @@ class Routes
         if (!is_array($found)) {
             wp_die(esc_html($found), 403);
         }
-        Download::stream($found['file'], Download::filename(get_option('home'), $found['created']));
+        Download::stream($found['file'], Download::filename(\SiteShifter\Plugin\Runtime\Site::homeUrl(), $found['created']));
         exit;
     }
 

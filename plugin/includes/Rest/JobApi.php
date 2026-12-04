@@ -218,13 +218,7 @@ class JobApi
 
     private static function sameSite($a, $b)
     {
-        $host = static function ($u) {
-            $h = strtolower((string) parse_url((string) $u, PHP_URL_HOST));
-
-            return (strpos($h, 'www.') === 0 ? substr($h, 4) : $h) . rtrim((string) parse_url((string) $u, PHP_URL_PATH), '/');
-        };
-
-        return $host($a) !== '' && $host($a) === $host($b);
+        return \SiteShifter\Support\SiteAddress::same((string) $a, (string) $b);
     }
 
     public function withEstimate($estimate)
@@ -333,6 +327,18 @@ class JobApi
                     return ['ok' => true, 'token' => $d['token'], 'expires' => $d['expires']];
                 case 'delete':
                     return ['ok' => true] + $this->runner->delete($this->id($input));
+                case 'history':
+                    return ['ok' => true, 'jobs' => array_map(static function ($job) {
+                        // Leftover lists can be long; the screen shows the first 100 places.
+                        if (is_array($job['result']) && isset($job['result']['leftovers']) && is_array($job['result']['leftovers'])) {
+                            $job['result']['leftover_total'] = $job['result']['leftover_total'] ?? count($job['result']['leftovers']);
+                            $job['result']['leftovers'] = array_map(static function ($l) {
+                                return ['table' => (string) ($l['table'] ?? ''), 'column' => (string) ($l['column'] ?? ''), 'kind' => (string) ($l['kind'] ?? ''), 'count' => (int) ($l['count'] ?? 0)];
+                            }, array_slice($job['result']['leftovers'], 0, 100));
+                        }
+
+                        return $job;
+                    }, $this->runner->recent(['address_change', 'import', 'clone', 'rollback', 'export']))];
                 case 'status':
                     return ['ok' => true, 'job' => $this->runner->get($this->id($input))];
                 case 'resume':

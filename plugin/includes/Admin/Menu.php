@@ -197,7 +197,35 @@ class Menu
                 /* translators: %d: number of database rows */
                 'changed' => __('Done. %d database rows were updated.', 'siteshifter'),
                 /* translators: %d: number of places */
-                'leftovers' => __('The old address still appears in %d places (see the list in Checks and history after a reload).', 'siteshifter'),
+                'leftovers' => __('The old address still appears in %d places. Places that hold only e-mail addresses are usually meant to stay.', 'siteshifter'),
+                'leftoverShow' => __('Show where', 'siteshifter'),
+                'leftoverWhere' => __('Table and column', 'siteshifter'),
+                'leftoverCount' => __('Rows', 'siteshifter'),
+                'leftoverEmail' => __('e-mail addresses only', 'siteshifter'),
+                'titles' => ReportText::titles(),
+                'levels' => ReportText::levels(),
+                'yes' => __('Yes', 'siteshifter'),
+                'no' => __('No', 'siteshifter'),
+                'history' => [
+                    'empty' => __('Nothing has been done on this site yet.', 'siteshifter'),
+                    'date' => __('Date', 'siteshifter'),
+                    'what' => __('What', 'siteshifter'),
+                    'status' => __('Status', 'siteshifter'),
+                    'details' => __('Details', 'siteshifter'),
+                    'types' => [
+                        'address_change' => __('Address change', 'siteshifter'),
+                        'import' => __('Import', 'siteshifter'),
+                        'clone' => __('Copy from another site', 'siteshifter'),
+                        'rollback' => __('Undo of an address change', 'siteshifter'),
+                        'export' => __('Package', 'siteshifter'),
+                    ],
+                    'states' => [
+                        'done' => __('Finished', 'siteshifter'),
+                        'paused' => __('Stopped', 'siteshifter'),
+                        'failed' => __('Failed', 'siteshifter'),
+                        'cancelled' => __('Cancelled', 'siteshifter'),
+                    ],
+                ],
                 'noLeftovers' => __('The old address no longer appears anywhere in the database.', 'siteshifter'),
                 'login' => __('Your login session ends with the address change. Log in again at:', 'siteshifter'),
                 'rollback' => __('Undo: restore the database from the backup taken before the change', 'siteshifter'),
@@ -314,7 +342,10 @@ class Menu
             echo '<h2>' . esc_html__('Test this server', 'siteshifter') . '</h2><p>'
                 . esc_html__('Writes and checks a 32 MB test file in small steps, the way a real export would. It shows whether long jobs can run on this host.', 'siteshifter')
                 . '</p><p><button class="button button-primary" data-ss-host-test>' . esc_html__('Run server test', 'siteshifter') . '</button></p>'
-                . '<div id="ss-host-test-progress"></div>';
+                . '<div id="ss-host-test-progress"></div>'
+                . '<h2>' . esc_html__('History', 'siteshifter') . '</h2>'
+                . '<p>' . esc_html__('Address changes, imports, copies and packages made on this site, newest first. Where the old address is still found, the list shows the table and column.', 'siteshifter') . '</p>'
+                . '<div id="ss-history" aria-live="polite"></div>';
         } elseif ($current === 'export') {
             echo '<p>' . esc_html__('Packs this site (files and database) into one zip you can move to another WordPress. The package is checked before you can download it.', 'siteshifter') . '</p>'
                 . '<form id="ss-export" onsubmit="return false"><table class="form-table" role="presentation"><tbody>'
@@ -341,11 +372,20 @@ class Menu
                 . '<label>' . esc_html__('and none older than', 'siteshifter') . ' <input type="number" id="ss-ret-days" min="0" max="3650" class="small-text"> ' . esc_html__('days (0 = no limit)', 'siteshifter') . '</label></p>'
                 . '<p><button class="button" id="ss-ret-save">' . esc_html__('Save', 'siteshifter') . '</button> <span id="ss-ret-note"></span></p></form>';
         } elseif ($current === 'address') {
-            $home = untrailingslashit((string) get_option('home'));
+            $home = \SiteShifter\Plugin\Runtime\Site::storedHomeUrl();
+            $real = \SiteShifter\Plugin\Runtime\Site::importUrl(\SiteShifter\Plugin\Runtime\Site::homeUrl());
+            $differs = !\SiteShifter\Support\SiteAddress::same($home, $real);
             echo '<p>' . esc_html__('Changes the site address in the database (including serialized data, Elementor, ACF and WPML values). A full database backup is taken first so you can undo it.', 'siteshifter') . '</p>'
+                . '<p class="description">' . esc_html__('You will be signed out after the change: sign in again at the new address with the same user name and password.', 'siteshifter') . '</p>'
+                . ($differs ? '<div class="notice notice-warning inline"><p>' . esc_html(sprintf(
+                    /* translators: 1: address stored in the database, 2: address the site is opened at */
+                    __('The database still holds %1$s, but this site is opened at %2$s (some hosts, such as staging copies, do this). The new address below is filled in with the real one.', 'siteshifter'),
+                    $home,
+                    $real
+                )) . '</p></div>' : '')
                 . '<form id="ss-address" onsubmit="return false"><table class="form-table" role="presentation"><tbody>'
                 . '<tr><th><label for="ss-old-url">' . esc_html__('Current address', 'siteshifter') . '</label></th><td><input type="url" id="ss-old-url" class="regular-text" value="' . esc_attr($home) . '"></td></tr>'
-                . '<tr><th><label for="ss-new-url">' . esc_html__('New address', 'siteshifter') . '</label></th><td><input type="url" id="ss-new-url" class="regular-text" placeholder="https://"></td></tr>'
+                . '<tr><th><label for="ss-new-url">' . esc_html__('New address', 'siteshifter') . '</label></th><td><input type="url" id="ss-new-url" class="regular-text" placeholder="https://" value="' . esc_attr($differs ? $real : '') . '"></td></tr>'
                 . '</tbody></table><p><button class="button" id="ss-address-check">' . esc_html__('Run checks', 'siteshifter') . '</button> '
                 . '<button class="button button-primary" id="ss-address-start">' . esc_html__('Check and change address', 'siteshifter') . '</button></p></form>'
                 . '<div id="ss-address-report"></div><div id="ss-address-progress"></div><div id="ss-address-result"></div>';

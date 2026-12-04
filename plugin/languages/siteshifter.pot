@@ -45,6 +45,18 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
+#: plugin/includes/Admin/Menu.php plugin/includes/Admin/ReportText.php
+msgid "Address change"
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
+msgid "Address changes, imports, copies and packages made on this site, newest first. Where the old address is still found, the list shows the table and column."
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Address scheme"
+msgstr ""
+
 #: plugin/includes/Admin/Menu.php
 msgid "Advanced: use my own Google OAuth client"
 msgstr ""
@@ -77,6 +89,10 @@ msgstr ""
 msgid "Backup deleted"
 msgstr ""
 
+#: plugin/includes/Admin/ReportText.php
+msgid "Blocker"
+msgstr ""
+
 #: plugin/includes/Admin/Menu.php
 msgid "Bring to this site"
 msgstr ""
@@ -86,11 +102,19 @@ msgid "Cancel"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
+msgid "Cancelled"
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
 msgid "Change address"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
 msgid "Changes the site address in the database (including serialized data, Elementor, ACF and WPML values). A full database backup is taken first so you can undo it."
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Character set"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
@@ -216,6 +240,10 @@ msgstr ""
 msgid "Copy another site into this one"
 msgstr ""
 
+#: plugin/includes/Admin/Menu.php
+msgid "Copy from another site"
+msgstr ""
+
 #: plugin/includes/Admin/ScopeText.php
 msgid "Copy wp-content/uploads to the new site yourself (SFTP or rsync), then run the import check again."
 msgstr ""
@@ -250,6 +278,22 @@ msgstr ""
 
 #: plugin/includes/Admin/ScopeText.php
 msgid "Data that plugins keep in their own tables (forms, orders, bookings) is not packed."
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Database connection"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Database privileges"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Database server"
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
+msgid "Date"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
@@ -289,11 +333,31 @@ msgid "Deleted."
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
+msgid "Details"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Different SiteShifter versions"
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
 msgid "Disconnect"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
 msgid "Disconnect Google Drive from this site? Packages already in Drive stay there."
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Disk space"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Domain DNS"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Domain-bound services"
 msgstr ""
 
 #. translators: %d: number of database rows
@@ -316,6 +380,14 @@ msgstr ""
 
 #: plugin/includes/Admin/Menu.php
 msgid "Everything (the whole site)"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Existing WordPress"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Existing tables"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
@@ -352,12 +424,20 @@ msgstr ""
 msgid "Fetch package"
 msgstr ""
 
-#: plugin/includes/Admin/Menu.php
+#: plugin/includes/Admin/Menu.php plugin/includes/Admin/ReportText.php
 msgid "Files"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
+msgid "Finished"
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
 msgid "Finished."
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Folder permissions"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
@@ -394,6 +474,14 @@ msgstr ""
 msgid "Grant the database user ALL PRIVILEGES on this database (CREATE, DROP, ALTER, INSERT, SELECT, UPDATE, DELETE, LOCK TABLES), then resume."
 msgstr ""
 
+#: plugin/includes/Admin/ReportText.php
+msgid "Hard-coded paths"
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
+msgid "History"
+msgstr ""
+
 #: plugin/includes/Admin/Menu.php
 msgid "I understand: this replaces the database, the themes, the plugins and the uploads of this site with the package. The current data is kept so I can undo it."
 msgstr ""
@@ -416,6 +504,10 @@ msgstr ""
 
 #: plugin/includes/Admin/ScopeText.php
 msgid "Include them if you need that data on the new site."
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Info"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
@@ -474,12 +566,24 @@ msgstr ""
 msgid "Merge: keep what is on this site, add what is new, and decide conflicts below."
 msgstr ""
 
+#: plugin/includes/Admin/ReportText.php
+msgid "Multisite"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Multisite package"
+msgstr ""
+
 #: plugin/includes/Admin/Menu.php
 msgid "Name"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
 msgid "New address"
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
+msgid "No"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
@@ -490,8 +594,20 @@ msgstr ""
 msgid "No packages have been uploaded yet."
 msgstr ""
 
+#: plugin/includes/Admin/ReportText.php
+msgid "Not a SiteShifter package"
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
+msgid "Nothing has been done on this site yet."
+msgstr ""
+
 #: plugin/includes/Admin/ProblemText.php
 msgid "Nothing is lost: the job continues from where it stopped. If it repeats, ask your host to raise max_execution_time."
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "OK"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
@@ -518,12 +634,36 @@ msgstr ""
 msgid "PHP is not allowed to use that folder (open_basedir)"
 msgstr ""
 
+#: plugin/includes/Admin/ReportText.php
+msgid "PHP major version change"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "PHP memory"
+msgstr ""
+
 #: plugin/includes/Admin/ProblemText.php
 msgid "PHP ran out of memory"
 msgstr ""
 
 #: plugin/includes/Admin/ProblemText.php
 msgid "PHP stopped the request because it took too long"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "PHP version"
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
+msgid "Package"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Package description unreadable"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Package file"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
@@ -593,6 +733,10 @@ msgstr ""
 msgid "Plugin data tables are not included"
 msgstr ""
 
+#: plugin/includes/Admin/ReportText.php
+msgid "Plugin requirements"
+msgstr ""
+
 #: plugin/includes/Admin/Menu.php
 msgid "Plugins"
 msgstr ""
@@ -646,11 +790,19 @@ msgid "Revoked"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
+msgid "Rows"
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
 msgid "Run checks"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
 msgid "Run server test"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "SSL certificate"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
@@ -710,7 +862,15 @@ msgid "Settings only (the options table, no files)"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
+msgid "Show where"
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
 msgid "Sign in with your Google account and enter this code:"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Site size"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
@@ -744,6 +904,10 @@ msgid "Status"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
+msgid "Stopped"
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
 msgid "Structure only"
 msgstr ""
 
@@ -753,6 +917,18 @@ msgstr ""
 
 #: plugin/includes/Admin/Menu.php
 msgid "Suggest copying uploads by hand above"
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
+msgid "Table and column"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Table prefix"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Tables without the site prefix"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
@@ -789,6 +965,12 @@ msgstr ""
 
 #: plugin/includes/Admin/ProblemText.php
 msgid "The database server could not be reached"
+msgstr ""
+
+#. translators: 1: address stored in the database, 2: address the site is opened at
+#: plugin/includes/Admin/Menu.php
+#, php-format
+msgid "The database still holds %1$s, but this site is opened at %2$s (some hosts, such as staging copies, do this). The new address below is filled in with the real one."
 msgstr ""
 
 #: plugin/includes/Admin/ProblemText.php
@@ -836,13 +1018,13 @@ msgstr ""
 #. translators: %d: number of places
 #: plugin/includes/Admin/Menu.php
 #, php-format
-msgid "The old address still appears in %d places (see the list in Checks and history after a reload)."
+msgid "The old address still appears in %d places."
 msgstr ""
 
 #. translators: %d: number of places
 #: plugin/includes/Admin/Menu.php
 #, php-format
-msgid "The old address still appears in %d places."
+msgid "The old address still appears in %d places. Places that hold only e-mail addresses are usually meant to stay."
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
@@ -877,6 +1059,10 @@ msgstr ""
 
 #: plugin/includes/Admin/ProblemText.php
 msgid "The transfer could not go on"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "The uploads folder is large"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
@@ -931,8 +1117,16 @@ msgstr ""
 msgid "This site does not use https. Clone requests are signed, but the package would travel unencrypted: switch the site to https first if you can."
 msgstr ""
 
+#: plugin/includes/Admin/ReportText.php
+msgid "Time limit"
+msgstr ""
+
 #: plugin/includes/Admin/Menu.php
 msgid "To move a site, connect the same Google account on both sites: upload here, then press \"Bring to this site\" on the other one."
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
+msgid "Undo of an address change"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
@@ -955,6 +1149,10 @@ msgstr ""
 msgid "Upload a package to Google Drive"
 msgstr ""
 
+#: plugin/includes/Admin/ReportText.php
+msgid "Upload limit"
+msgstr ""
+
 #: plugin/includes/Admin/Menu.php
 msgid "Upload package"
 msgstr ""
@@ -975,6 +1173,10 @@ msgstr ""
 msgid "Uploading…"
 msgstr ""
 
+#: plugin/includes/Admin/ReportText.php
+msgid "Uploads are not in this package"
+msgstr ""
+
 #: plugin/includes/Admin/ScopeText.php
 msgid "Uploads are not included"
 msgstr ""
@@ -991,6 +1193,10 @@ msgstr ""
 msgid "Users"
 msgstr ""
 
+#: plugin/includes/Admin/ReportText.php
+msgid "Users are not in this package"
+msgstr ""
+
 #: plugin/includes/Admin/ScopeText.php
 msgid "Users are not included"
 msgstr ""
@@ -1003,6 +1209,22 @@ msgstr ""
 msgid "Waiting for your approval…"
 msgstr ""
 
+#: plugin/includes/Admin/ReportText.php
+msgid "Warning"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "Web server"
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
+msgid "What"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "What an import would do"
+msgstr ""
+
 #: plugin/includes/Admin/Menu.php
 msgid "What to copy"
 msgstr ""
@@ -1011,8 +1233,16 @@ msgstr ""
 msgid "What to include"
 msgstr ""
 
+#: plugin/includes/Admin/ReportText.php
+msgid "WordPress version"
+msgstr ""
+
 #: plugin/includes/Admin/Menu.php
 msgid "Writes and checks a 32 MB test file in small steps, the way a real export would. It shows whether long jobs can run on this host."
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
+msgid "Yes"
 msgstr ""
 
 #: plugin/includes/Rest/Routes.php
@@ -1021,6 +1251,10 @@ msgstr ""
 
 #: plugin/includes/Admin/Menu.php
 msgid "You do not have permission to open this page."
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
+msgid "You will be signed out after the change: sign in again at the new address with the same user name and password."
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
@@ -1043,6 +1277,10 @@ msgstr ""
 
 #: plugin/includes/Admin/Menu.php
 msgid "days (0 = no limit)"
+msgstr ""
+
+#: plugin/includes/Admin/Menu.php
+msgid "e-mail addresses only"
 msgstr ""
 
 #: plugin/includes/Admin/Menu.php
@@ -1083,5 +1321,9 @@ msgstr ""
 
 #: plugin/includes/Admin/Menu.php
 msgid "use the newer version"
+msgstr ""
+
+#: plugin/includes/Admin/ReportText.php
+msgid "www / non-www"
 msgstr ""
 

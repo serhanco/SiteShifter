@@ -66,7 +66,7 @@ class Plugin
                     'content_dir' => WP_CONTENT_DIR,
                     'abspath' => untrailingslashit(ABSPATH),
                     'home' => Runtime\Site::importUrl(Runtime\Site::homeUrl()),
-                    'siteurl' => Runtime\Site::importUrl(get_option('siteurl')),
+                    'siteurl' => Runtime\Site::importUrl(Runtime\Site::siteUrl()),
                     'prefix' => Runtime\Site::prefix(),
                     'plugin_file' => plugin_basename(SITESHIFTER_FILE),
                     'connect' => $connect,
@@ -103,7 +103,7 @@ class Plugin
                 });
             },
             'cloud_upload' => static function () use ($store, $drive) {
-                return new Jobs\CloudUploadTask($store, $drive, (string) wp_parse_url(home_url(), PHP_URL_HOST));
+                return new Jobs\CloudUploadTask($store, $drive, (string) wp_parse_url(Runtime\Site::homeUrl(), PHP_URL_HOST));
             },
             'cloud_fetch' => static function ($job, $dir) use ($incoming, $drive) {
                 return new Jobs\CloudFetchTask($dir, $incoming, $drive);
@@ -161,7 +161,7 @@ class Plugin
         $api->withCloud($cloud);
         $api->withClone($keys, static function (array $key) {
             return new \SiteShifter\Remote\CloneClient(new Cloud\WpHttp(), $key);
-        }, Runtime\Site::homeUrl(), static function (array $source, array $params) {
+        }, Runtime\Site::importUrl(Runtime\Site::homeUrl()), static function (array $source, array $params) {
             // The import dry run's checks, against the source's facts instead of a package (it does not exist yet).
             $t = Runtime\Site::importTarget();
             $m = (array) ($source['manifest'] ?? []);
@@ -170,7 +170,8 @@ class Plugin
                 'target_wp_db_version' => $t['wp_db_version'],
                 'target_dir' => $t['abspath'],
                 'new_url' => $t['home'],
-                'old_url' => $m['site']['url'] ?? null,
+                // The import replaces the home address first, so the report names the same one.
+                'old_url' => $m['site']['home'] ?? ($m['site']['url'] ?? null),
                 'manifest' => $m,
                 'db' => $t['db'],
                 'db_error' => $t['db_error'] ?? null,

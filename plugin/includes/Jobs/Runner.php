@@ -239,6 +239,27 @@ class Runner
         return ['deleted' => true];
     }
 
+    /**
+     * Finished and stopped jobs of the given types, newest first, for the history list.
+     *
+     * @param string[] $types
+     * @return array[] public views
+     */
+    public function recent(array $types, $limit = 20)
+    {
+        $out = [];
+        foreach ($this->store->all() as $job) {
+            if (in_array($job['type'], $types, true) && in_array($job['status'], ['done', 'paused', 'failed', 'cancelled'], true)) {
+                $out[] = self::view($job);
+                if (count($out) >= $limit) {
+                    break;
+                }
+            }
+        }
+
+        return $out;
+    }
+
     public function get($id)
     {
         return self::view($this->mustLoad($id));

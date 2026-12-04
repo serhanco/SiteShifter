@@ -9,7 +9,7 @@
 
 	function post(op, payload) {
 		if (transport === 'rest') {
-			var path = { checks: 'checks', site_check: 'site-check', packages: 'packages', delete_many: 'packages/delete', retention: 'retention',
+			var path = { checks: 'checks', history: 'history', site_check: 'site-check', packages: 'packages', delete_many: 'packages/delete', retention: 'retention',
 				cloud_status: 'cloud/status', cloud_connect: 'cloud/connect', cloud_poll: 'cloud/poll', cloud_disconnect: 'cloud/disconnect',
 				cloud_client: 'cloud/client', cloud_items: 'cloud/items', cloud_delete: 'cloud/delete',
 				clone_keys: 'clone/keys', clone_key_create: 'clone/keys/create', clone_key_revoke: 'clone/keys/revoke', clone_remote_set: 'clone/remote/set',
@@ -119,16 +119,50 @@
 	function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
 
 	/* Renders a pre-flight / site-check list: block, warn, ok, info with the suggested fix. */
+	/* Known titles in the admin's language; "Domain DNS (www.x)" keeps its host. */
+	function title(t) {
+		var map = cfg.i18n.titles || {}, m = /^(.*?) \((.*)\)$/.exec(t || '');
+		if (map[t]) { return map[t]; }
+		return m && map[m[1]] ? map[m[1]] + ' (' + m[2] + ')' : t;
+	}
+
 	function renderReport(root, rows) {
 		var order = { block: 0, warn: 1, info: 2, ok: 3 }, color = { block: '#d63638', warn: '#dba617', info: '#2271b1', ok: '#00a32a' };
 		rows = rows.slice().sort(function (a, b) { return order[a.level] - order[b.level]; });
 		root.innerHTML = '<ul style="margin:0;padding:0;list-style:none">' + rows.map(function (r) {
-			return '<li style="border-left:4px solid ' + color[r.level] + ';padding:4px 10px;margin:0 0 6px;background:#fff"><strong>' + esc(r.title) + '</strong> <span style="color:' + color[r.level] + '">' + esc(r.level.toUpperCase()) + '</span>' +
+			return '<li style="border-left:4px solid ' + color[r.level] + ';padding:4px 10px;margin:0 0 6px;background:#fff"><strong>' + esc(title(r.title)) + '</strong> <span style="color:' + color[r.level] + '">' + esc(((cfg.i18n.levels || {})[r.level] || r.level).toUpperCase()) + '</span>' +
 				(r.message ? '<br>' + esc(r.message) : '') + (r.fix && r.level !== 'ok' ? '<br><em>' + esc(r.fix) + '</em>' : '') + '</li>';
 		}).join('') + '</ul>';
 	}
 
-	window.SiteShifterJobs = { run: run, bar: bar, sleep: sleep, call: resilient, renderReport: renderReport, ui: function (root) { return { note: function (t) { root.textContent = t; } }; } };
+	/* An in-page confirmation next to the button: a native confirm() can be blocked or dismissed silently. */
+	function ask(anchor, message) {
+		return new Promise(function (resolve) {
+			var old = anchor.parentNode && anchor.parentNode.querySelector('.ss-ask');
+			if (old) { old.parentNode.removeChild(old); }
+			var box = document.createElement('span');
+			box.className = 'ss-ask';
+			box.setAttribute('role', 'alertdialog');
+			box.style.cssText = 'display:inline-block;margin:4px 8px;padding:4px 8px;border-left:4px solid #dba617;background:#fcf9e8';
+			box.innerHTML = '<span>' + esc(message) + '</span> <button type="button" class="button button-small ss-ask-yes">' + esc(cfg.i18n.yes || 'Yes') + '</button> <button type="button" class="button button-small ss-ask-no">' + esc(cfg.i18n.no || 'No') + '</button>';
+			anchor.insertAdjacentElement('afterend', box);
+			function done(v) { return function (e) { e.preventDefault(); e.stopPropagation(); if (box.parentNode) { box.parentNode.removeChild(box); } resolve(v); }; }
+			box.querySelector('.ss-ask-yes').addEventListener('click', done(true));
+			box.querySelector('.ss-ask-no').addEventListener('click', done(false));
+			box.querySelector('.ss-ask-no').focus();
+		});
+	}
+
+	/* Where the old address is still found after a change or import: table, column, how often. */
+	function leftoverList(list) {
+		if (!list || !list.length) { return ''; }
+		return '<details><summary>' + esc(cfg.i18n.leftoverShow) + '</summary><table class="widefat striped" style="max-width:720px"><thead><tr><th>' + esc(cfg.i18n.leftoverWhere) + '</th><th>' + esc(cfg.i18n.leftoverCount) + '</th><th></th></tr></thead><tbody>' +
+			list.slice(0, 100).map(function (l) {
+				return '<tr><td><code>' + esc(l.table + '.' + l.column) + '</code></td><td>' + esc(String(l.count)) + '</td><td>' + (l.kind === 'email' ? esc(cfg.i18n.leftoverEmail) : (l.kind && l.kind !== 'plain' ? esc(l.kind) : '')) + '</td></tr>';
+			}).join('') + '</tbody></table></details>';
+	}
+
+	window.SiteShifterJobs = { run: run, ask: ask, leftoverList: leftoverList, bar: bar, sleep: sleep, call: resilient, renderReport: renderReport, ui: function (root) { return { note: function (t) { root.textContent = t; } }; } };
 
 	document.addEventListener('click', function (e) {
 		var b = e.target.closest && e.target.closest('[data-ss-host-test]');
@@ -175,7 +209,7 @@
 				if (!job || job.status !== 'done' || !job.result) { return; }
 				var res = job.result, out = $('ss-address-result');
 				out.innerHTML = '<p><strong>' + esc(cfg.i18n.changed.replace('%d', res.rows_changed)) + '</strong></p>' +
-					(res.leftover_total ? '<p>' + esc(cfg.i18n.leftovers.replace('%d', res.leftover_total)) + '</p>' : '<p>' + esc(cfg.i18n.noLeftovers) + '</p>') +
+					(res.leftover_total ? '<p>' + esc(cfg.i18n.leftovers.replace('%d', res.leftover_total)) + '</p>' + window.SiteShifterJobs.leftoverList(res.leftovers) : '<p>' + esc(cfg.i18n.noLeftovers) + '</p>') +
 					'<p>' + esc(cfg.i18n.login) + ' <a href="' + esc(res.new) + '/wp-login.php">' + esc(res.new) + '/wp-login.php</a></p>' +
 					'<p><button class="button" id="ss-rollback">' + esc(cfg.i18n.rollback) + '</button></p>';
 				$('ss-rollback').addEventListener('click', function (ev) {
@@ -331,15 +365,17 @@
 			if (r.retention) { $('ss-ret-on').checked = r.retention.enabled; $('ss-ret-count').value = r.retention.max_count; $('ss-ret-days').value = r.retention.max_days; }
 		});
 	}
-	function remove(ids) {
-		if (!ids.length || !window.confirm(cfg.i18n.confirmDelete)) { return; }
-		J.call('delete_many', { params: { ids: ids.join(',') } }, J.ui(root)).then(load);
+	function remove(ids, anchor) {
+		if (!ids.length) { return; }
+		J.ask(anchor, cfg.i18n.confirmDelete).then(function (yes) {
+			if (yes) { J.call('delete_many', { params: { ids: ids.join(',') } }, J.ui(root)).then(load); }
+		});
 	}
 
 	root.addEventListener('click', function (e) {
 		var t = e.target;
-		if (t.classList.contains('ss-del')) { e.preventDefault(); remove([t.getAttribute('data-id')]); }
-		if (t.id === 'ss-del-selected') { e.preventDefault(); remove([].map.call(root.querySelectorAll('.ss-pick:checked'), function (c) { return c.value; })); }
+		if (t.classList.contains('ss-del')) { e.preventDefault(); remove([t.getAttribute('data-id')], t); }
+		if (t.id === 'ss-del-selected') { e.preventDefault(); remove([].map.call(root.querySelectorAll('.ss-pick:checked'), function (c) { return c.value; }), t); }
 		if (t.classList.contains('ss-dl')) {
 			e.preventDefault();
 			var id = t.getAttribute('data-id');
@@ -446,7 +482,7 @@
 			J.run('import', { package: id, mode: mode(), policy: policy }, wrap.querySelector('.ss-imp-progress')).then(function (job) {
 				if (!job || job.status !== 'done') { return; }
 				var r = job.result || {}, html = '<div class="notice notice-success inline"><p><strong>' + esc(cfg.i18n.importDone) + '</strong></p></div>';
-				if (r.leftovers && r.leftovers.length) { html += '<p>' + esc(cfg.i18n.importLeftovers.replace('%d', r.leftovers.length)) + '</p>'; }
+				if (r.leftovers && r.leftovers.length) { html += '<p>' + esc(cfg.i18n.importLeftovers.replace('%d', r.leftovers.length)) + '</p>' + J.leftoverList(r.leftovers); }
 				if (r.row_mismatches && r.row_mismatches.length) { html += '<p>' + esc(cfg.i18n.importMismatch.replace('%d', r.row_mismatches.length)) + '</p>'; }
 				if (r.merge) {
 					html += '<p>' + esc(cfg.i18n.mergeResult) + ' <code>' + esc(JSON.stringify(r.merge.files)) + '</code> <code>' + esc(JSON.stringify(r.merge.database)) + '</code></p>';
@@ -481,11 +517,13 @@
 			if (!id) { return; }
 			e.preventDefault();
 			var undo = t.classList.contains('ss-undo');
-			if (!window.confirm(undo ? cfg.i18n.confirmUndo : cfg.i18n.confirmDiscard)) { return; }
-			t.disabled = true;
-			J.call(undo ? 'import_undo' : 'import_discard', { id: id }, J.ui($('ss-imports'))).then(function (r) {
-				if (!r.ok) { window.alert(r.message); }
-				imports();
+			J.ask(t, undo ? cfg.i18n.confirmUndo : cfg.i18n.confirmDiscard).then(function (yes) {
+				if (!yes) { return; }
+				t.disabled = true;
+				J.call(undo ? 'import_undo' : 'import_discard', { id: id }, J.ui($('ss-imports'))).then(function (r) {
+					if (!r.ok) { $('ss-imports').insertAdjacentHTML('afterbegin', '<div class="notice notice-error inline"><p>' + esc(r.message) + '</p></div>'); return; }
+					imports();
+				});
 			});
 		});
 	}
@@ -522,7 +560,7 @@
 		if (!id) { return; }
 		e.preventDefault();
 		if (t.classList.contains('ss-rm')) {
-			if (window.confirm(cfg.i18n.confirmDelete)) { J.call('incoming_delete', { id: id }, J.ui($('ss-incoming'))).then(list); }
+			J.ask(t, cfg.i18n.confirmDelete).then(function (yes) { if (yes) { J.call('incoming_delete', { id: id }, J.ui($('ss-incoming'))).then(list); } });
 		}
 		if (t.classList.contains('ss-chk')) {
 			var box = $('ss-import-report');
@@ -641,8 +679,9 @@
 		}
 		if (el.id === 'ss-cloud-cancel' || el.id === 'ss-cloud-disconnect') {
 			e.preventDefault();
-			if (el.id === 'ss-cloud-disconnect' && !window.confirm(t.confirmDisconnect)) { return; }
-			J.call('cloud_disconnect', { params: {} }, J.ui(root)).then(status);
+			(el.id === 'ss-cloud-disconnect' ? J.ask(el, t.confirmDisconnect) : Promise.resolve(true)).then(function (yes) {
+				if (yes) { J.call('cloud_disconnect', { params: {} }, J.ui(root)).then(status); }
+			});
 		}
 		if (el.classList.contains('ss-cloud-up')) {
 			e.preventDefault();
@@ -664,10 +703,12 @@
 		}
 		if (el.classList.contains('ss-cloud-del')) {
 			e.preventDefault();
-			if (!window.confirm(t.confirmDelete)) { return; }
-			J.call('cloud_delete', { params: { item: id } }, J.ui($('ss-cloud-items'))).then(function (r) {
-				if (!r.ok) { $('ss-cloud-items').textContent = r.message; return; }
-				items();
+			J.ask(el, t.confirmDelete).then(function (yes) {
+				if (!yes) { return; }
+				J.call('cloud_delete', { params: { item: id } }, J.ui($('ss-cloud-items'))).then(function (r) {
+					if (!r.ok) { $('ss-cloud-items').textContent = r.message; return; }
+					items();
+				});
 			});
 		}
 	});
@@ -805,12 +846,45 @@
 		}
 		if (el.classList.contains('ss-clone-revoke')) {
 			e.preventDefault();
-			if (!window.confirm(t.confirmRevoke)) { return; }
-			J.call('clone_key_revoke', { params: { key: el.getAttribute('data-id') } }, J.ui(keysBox)).then(function (r) {
-				if (!r.ok) { keysBox.textContent = r.message; return; }
-				load();
+			J.ask(el, t.confirmRevoke).then(function (yes) {
+				if (!yes) { return; }
+				J.call('clone_key_revoke', { params: { key: el.getAttribute('data-id') } }, J.ui(keysBox)).then(function (r) {
+					if (!r.ok) { keysBox.textContent = r.message; return; }
+					load();
+				});
 			});
 		}
 	});
 	load();
+})();
+
+/* Checks and history screen: what SiteShifter did on this site, with the places the old address is left. */
+(function () {
+	'use strict';
+	var cfg = window.siteshifterJobs || {};
+	var root = document.getElementById('ss-history');
+	if (!root) { return; }
+	var J = window.SiteShifterJobs, t = cfg.i18n.history || {};
+	function esc(v) { var d = document.createElement('div'); d.textContent = v == null ? '' : String(v); return d.innerHTML; }
+	function when(ts) { try { return new Date(ts * 1000).toLocaleString(); } catch (e) { return ''; } }
+	function summary(job) {
+		var r = job.result || {};
+		if (job.status !== 'done') { return esc(job.error || ''); }
+		if (job.type === 'address_change') {
+			return esc(r.old + ' → ' + r.new) + '<br>' + esc((cfg.i18n.changed || '%d').replace('%d', r.rows_changed || 0)) +
+				(r.leftover_total ? '<br>' + esc(cfg.i18n.leftovers.replace('%d', r.leftover_total)) + J.leftoverList(r.leftovers) : '');
+		}
+		if (job.type === 'import') {
+			return r.leftovers && r.leftovers.length ? esc(cfg.i18n.importLeftovers.replace('%d', r.leftover_total || r.leftovers.length)) + J.leftoverList(r.leftovers) : esc(cfg.i18n.noLeftovers);
+		}
+		return '';
+	}
+	J.call('history', { params: {} }, J.ui(root)).then(function (r) {
+		if (!r.ok) { root.textContent = r.message; return; }
+		if (!r.jobs.length) { root.innerHTML = '<p>' + esc(t.empty) + '</p>'; return; }
+		root.innerHTML = '<table class="widefat striped"><thead><tr><th>' + esc(t.date) + '</th><th>' + esc(t.what) + '</th><th>' + esc(t.status) + '</th><th>' + esc(t.details) + '</th></tr></thead><tbody>' +
+			r.jobs.map(function (job) {
+				return '<tr><td>' + esc(when(job.created)) + '</td><td>' + esc((t.types || {})[job.type] || job.type) + '</td><td>' + esc((t.states || {})[job.status] || job.status) + '</td><td>' + summary(job) + '</td></tr>';
+			}).join('') + '</tbody></table>';
+	}).catch(function (e) { root.textContent = (cfg.i18n.failed || '') + ' ' + e.message; });
 })();

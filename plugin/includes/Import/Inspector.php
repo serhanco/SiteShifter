@@ -54,7 +54,7 @@ class Inspector
             'target_wp_db_version' => $target['wp_db_version'] ?? null,
             'target_dir' => $target['abspath'] ?? null,
             'new_url' => $target['home'] ?? '',
-            'old_url' => $manifest['site']['url'] ?? null,
+            'old_url' => $manifest['site']['home'] ?? ($manifest['site']['url'] ?? null),
             'package_bytes' => (int) filesize($zip),
             'unpacked_bytes' => $unpacked,
             'needs_zip' => true,

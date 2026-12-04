@@ -6,6 +6,7 @@
 namespace SiteShifter\Plugin\Runtime;
 
 use SiteShifter\Database\Connection;
+use SiteShifter\Support\SiteAddress;
 
 defined('ABSPATH') || exit;
 
@@ -28,9 +29,36 @@ class Site
         return $wpdb->base_prefix;
     }
 
+    /**
+     * The address this site is really reached at. Hosts that keep another site's address in the
+     * database and rewrite it on output (Hostinger staging) would otherwise make this site look
+     * like the original: see SiteAddress::effective().
+     */
     public static function homeUrl()
     {
+        return SiteAddress::effective(untrailingslashit((string) home_url()), self::requestHost(), is_ssl());
+    }
+
+    /** Like homeUrl(), for the WordPress address (siteurl). */
+    public static function siteUrl()
+    {
+        return SiteAddress::effective(untrailingslashit((string) site_url()), self::requestHost(), is_ssl());
+    }
+
+    /** The address stored in the database, which the content's links are written with. */
+    public static function storedHomeUrl()
+    {
         return untrailingslashit((string) get_option('home'));
+    }
+
+    /** The browser's Host in an admin or REST request; '' for WP-CLI and cron, which have none. */
+    private static function requestHost()
+    {
+        if ((defined('WP_CLI') && WP_CLI) || wp_doing_cron() || !isset($_SERVER['HTTP_HOST'])) {
+            return '';
+        }
+
+        return strtolower(sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])));
     }
 
     /**
@@ -70,12 +98,12 @@ class Site
     {
         $ctx = [
             'target_dir' => untrailingslashit(ABSPATH),
-            'old_url' => self::homeUrl(),
+            'old_url' => self::storedHomeUrl(),
             'manifest' => [
                 'site' => [
                     'wp_version' => get_bloginfo('version'),
                     'php_version' => PHP_VERSION,
-                    'home' => self::homeUrl(),
+                    'home' => self::storedHomeUrl(),
                     'url' => untrailingslashit((string) get_option('siteurl')),
                 ],
             ],
