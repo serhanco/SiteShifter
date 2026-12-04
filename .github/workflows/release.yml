@@ -37,6 +37,11 @@ jobs:
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
+        # A release published from the GitHub website creates the tag first: then only the files are added.
         run: |
-          gh release create "${GITHUB_REF_NAME}" dist/siteshifter.zip dist/installer.php dist/SHA256SUMS \
-            --title "SiteShifter ${GITHUB_REF_NAME#v}" --generate-notes
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" dist/siteshifter.zip dist/installer.php dist/SHA256SUMS --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" dist/siteshifter.zip dist/installer.php dist/SHA256SUMS \
+              --title "SiteShifter ${GITHUB_REF_NAME#v}" --generate-notes
+          fi
