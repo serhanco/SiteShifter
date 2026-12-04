@@ -276,7 +276,7 @@ class Installer
     {
         $this->ensureWorkDir();
         $prefix = $state['inspection']['manifest']['site']['table_prefix'];
-        $state['backup_tables'] = Importer::backupTables($this->connect(), $prefix, 'ssb' . date('ymdHi') . '_');
+        $state['backup_tables'] = Importer::backupTables($this->connect(), $prefix, 'ssb' . gmdate('ymdHi') . '_');
         if (is_file($this->dir . '/wp-config.php')) {
             copy($this->dir . '/wp-config.php', $this->work . '/wp-config.backup.php');
         }

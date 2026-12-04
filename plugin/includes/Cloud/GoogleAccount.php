@@ -58,6 +58,7 @@ class GoogleAccount
     public function setClient($id, $secret)
     {
         $id = trim((string) $id);
+        // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- checks the shape of a Google OAuth client id, loads nothing.
         if ($id !== '' && !preg_match('/^[\w.-]+\.apps\.googleusercontent\.com$/', $id)) {
             throw new \InvalidArgumentException('That is not a Google OAuth client id (it ends with .apps.googleusercontent.com).');
         }

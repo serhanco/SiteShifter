@@ -133,7 +133,7 @@ class Importer
      */
     public static function backupTables(Connection $db, string $prefix, ?string $backupPrefix = null): array
     {
-        $backupPrefix = $backupPrefix ?: 'ssb' . date('ymdHi') . '_';
+        $backupPrefix = $backupPrefix ?: 'ssb' . gmdate('ymdHi') . '_';
         $renamed = [];
         foreach ($db->tables($prefix) as $table) {
             $backup = substr($backupPrefix . $table, 0, 64);

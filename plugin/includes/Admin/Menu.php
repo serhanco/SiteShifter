@@ -317,6 +317,7 @@ class Menu
         ];
     }
 
+    // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- profileRadios(), customChoices() and signature() return HTML built only from esc_html()/esc_attr() values.
     public function render()
     {
         if (!current_user_can(self::CAPABILITY)) {
@@ -434,6 +435,7 @@ class Menu
         }
         echo '<p class="description" style="margin-top:2em">' . self::signature() . '</p></div>';
     }
+    // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 
     /** Subtle, escaped credit line shown on every SiteShifter screen. */
     public static function signature()

@@ -28,7 +28,7 @@ jobs:
           SITESHIFTER_GOOGLE_CLIENT_ID: ${{ secrets.SITESHIFTER_GOOGLE_CLIENT_ID }}
           SITESHIFTER_GOOGLE_CLIENT_SECRET: ${{ secrets.SITESHIFTER_GOOGLE_CLIENT_SECRET }}
       - name: Check the Google Drive client is in the release
-        run: unzip -p dist/siteshifter.zip siteshifter/includes/Cloud/client.php | grep -q "apps.googleusercontent.com" || { echo "Add the SITESHIFTER_GOOGLE_CLIENT_ID and _SECRET repository secrets"; exit 1; }
+        run: unzip -p dist/siteshifter.zip siteshifter/includes/Cloud/google-client.php | grep -q "apps.googleusercontent.com" || { echo "Add the SITESHIFTER_GOOGLE_CLIENT_ID and _SECRET repository secrets"; exit 1; }
       - run: php bin/build-installer.php
       - name: Checksums
         run: |
