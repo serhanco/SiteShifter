@@ -1,0 +1,35 @@
+name: Bug report / Hata bildirimi
+description: Something does not work as expected. / Bir şey beklendiği gibi çalışmıyor.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never attach a package, database dump or wp-config.php. Security problems: see SECURITY.md.
+        Paket, veritabanı dökümü ya da wp-config.php eklemeyin. Güvenlik sorunları için SECURITY.md'ye bakın.
+  - type: input
+    id: version
+    attributes:
+      label: SiteShifter version / sürümü
+      placeholder: "0.3.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: form
+    attributes:
+      label: Used with / Kullanılan
+      options: [WordPress plugin / eklenti, installer.php, CLI / WP-CLI]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Ne oldu?
+      description: Steps, the error code and message. / Adımlar, hata kodu ve mesajı.
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment / Ortam
+      description: PHP, MySQL/MariaDB and WordPress versions and hosts, source and target. / Kaynak ve hedefte PHP, MySQL/MariaDB, WordPress sürümleri ve sunucular.
