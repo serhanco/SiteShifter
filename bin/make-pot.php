@@ -68,7 +68,10 @@ foreach ($found as $text => $info) {
     if (!empty($info['comment'])) {
         $out .= '#. ' . $info['comment'] . "\n";
     }
-    $out .= '#: ' . implode(' ', array_slice(array_unique($info['refs']), 0, 2)) . "\n";
+    // Sorted, so the template does not depend on the order the file system lists files in.
+    $refs = array_values(array_unique($info['refs']));
+    sort($refs, SORT_STRING);
+    $out .= '#: ' . implode(' ', array_slice($refs, 0, 2)) . "\n";
     if (strpos($text, '%') !== false) {
         $out .= "#, php-format\n";
     }
