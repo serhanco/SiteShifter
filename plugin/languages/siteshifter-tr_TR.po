@@ -1077,3 +1077,186 @@ msgstr "mevcut kullanıcıyı kullan"
 #: plugin/includes/Admin/Menu.php
 msgid "use the newer version"
 msgstr "yeni sürümü kullan"
+
+msgid "Address change"
+msgstr "Adres değişikliği"
+
+msgid "Address changes, imports, copies and packages made on this site, newest first. Where the old address is still found, the list shows the table and column."
+msgstr "Bu sitede yapılan adres değişiklikleri, içe aktarmalar, kopyalamalar ve paketler, en yenisi üstte. Eski adres hâlâ bir yerde geçiyorsa liste tabloyu ve sütunu gösterir."
+
+msgid "Address scheme"
+msgstr "Adres şeması"
+
+msgid "Blocker"
+msgstr "Engel"
+
+msgid "Cancelled"
+msgstr "İptal edildi"
+
+msgid "Character set"
+msgstr "Karakter kümesi"
+
+msgid "Copy from another site"
+msgstr "Başka siteden kopyalama"
+
+msgid "Database connection"
+msgstr "Veritabanı bağlantısı"
+
+msgid "Database privileges"
+msgstr "Veritabanı yetkileri"
+
+msgid "Database server"
+msgstr "Veritabanı sunucusu"
+
+msgid "Date"
+msgstr "Tarih"
+
+msgid "Details"
+msgstr "Ayrıntılar"
+
+msgid "Different SiteShifter versions"
+msgstr "Farklı SiteShifter sürümleri"
+
+msgid "Disk space"
+msgstr "Disk alanı"
+
+msgid "Domain DNS"
+msgstr "Alan adı DNS"
+
+msgid "Domain-bound services"
+msgstr "Alan adına bağlı hizmetler"
+
+msgid "Existing WordPress"
+msgstr "Mevcut WordPress"
+
+msgid "Existing tables"
+msgstr "Mevcut tablolar"
+
+msgid "Finished"
+msgstr "Bitti"
+
+msgid "Folder permissions"
+msgstr "Klasör izinleri"
+
+msgid "Hard-coded paths"
+msgstr "Sabit yazılmış yollar"
+
+msgid "History"
+msgstr "Geçmiş"
+
+msgid "Info"
+msgstr "Bilgi"
+
+msgid "Multisite"
+msgstr "Çoklu site"
+
+msgid "Multisite package"
+msgstr "Çoklu site paketi"
+
+msgid "No"
+msgstr "Hayır"
+
+msgid "Not a SiteShifter package"
+msgstr "SiteShifter paketi değil"
+
+msgid "Nothing has been done on this site yet."
+msgstr "Bu sitede henüz bir işlem yapılmadı."
+
+msgid "OK"
+msgstr "Tamam"
+
+msgid "PHP major version change"
+msgstr "PHP ana sürüm değişikliği"
+
+msgid "PHP memory"
+msgstr "PHP belleği"
+
+msgid "PHP version"
+msgstr "PHP sürümü"
+
+msgid "Package"
+msgstr "Paket"
+
+msgid "Package description unreadable"
+msgstr "Paket açıklaması okunamıyor"
+
+msgid "Package file"
+msgstr "Paket dosyası"
+
+msgid "Plugin requirements"
+msgstr "Eklenti gereksinimleri"
+
+msgid "Rows"
+msgstr "Satır"
+
+msgid "SSL certificate"
+msgstr "SSL sertifikası"
+
+msgid "Show where"
+msgstr "Nerede olduğunu göster"
+
+msgid "Site size"
+msgstr "Site boyutu"
+
+msgid "Stopped"
+msgstr "Durdu"
+
+msgid "Table and column"
+msgstr "Tablo ve sütun"
+
+msgid "Table prefix"
+msgstr "Tablo öneki"
+
+msgid "Tables without the site prefix"
+msgstr "Site önekini kullanmayan tablolar"
+
+msgid "The database still holds %1$s, but this site is opened at %2$s (some hosts, such as staging copies, do this). The new address below is filled in with the real one."
+msgstr "Veritabanında hâlâ %1$s kayıtlı, ama bu site %2$s adresinden açılıyor (staging kopyaları gibi bazı sunucular böyle yapar). Aşağıdaki yeni adres gerçek adresle dolduruldu."
+
+msgid "The old address still appears in %d places. Places that hold only e-mail addresses are usually meant to stay."
+msgstr "Eski adres hâlâ %d yerde geçiyor. Yalnızca e-posta adresi içeren yerler genellikle bilerek kalır."
+
+msgid "The uploads folder is large"
+msgstr "Uploads klasörü büyük"
+
+msgid "Time limit"
+msgstr "Zaman sınırı"
+
+msgid "Undo of an address change"
+msgstr "Adres değişikliğinin geri alınması"
+
+msgid "Upload limit"
+msgstr "Yükleme sınırı"
+
+msgid "Uploads are not in this package"
+msgstr "Uploads bu pakette yok"
+
+msgid "Users are not in this package"
+msgstr "Kullanıcılar bu pakette yok"
+
+msgid "Warning"
+msgstr "Uyarı"
+
+msgid "Web server"
+msgstr "Web sunucusu"
+
+msgid "What"
+msgstr "İşlem"
+
+msgid "What an import would do"
+msgstr "İçe aktarma ne yapar"
+
+msgid "WordPress version"
+msgstr "WordPress sürümü"
+
+msgid "Yes"
+msgstr "Evet"
+
+msgid "You will be signed out after the change: sign in again at the new address with the same user name and password."
+msgstr "Değişiklikten sonra oturumunuz kapanır: yeni adreste aynı kullanıcı adı ve parolayla yeniden giriş yapın."
+
+msgid "e-mail addresses only"
+msgstr "yalnızca e-posta adresleri"
+
+msgid "www / non-www"
+msgstr "www / www'siz"

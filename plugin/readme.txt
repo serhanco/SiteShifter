@@ -4,7 +4,7 @@ Tags: migration, backup, move site, change domain, search replace
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.2.1
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,15 @@ Replace mode keeps the previous database tables and files until you delete the b
 No. A package contains your database (including password hashes) and wp-config.php. Keep it private and delete it after use.
 
 == Changelog ==
+
+= 0.3.0 =
+* Google Drive: keep packages in your own Drive and bring them into another site.
+* Clone: copy another SiteShifter site into this one with a 24 hour, read-only clone key.
+* Hosts that keep another site's address in the database (such as Hostinger staging) are recognised by the address the site is opened at.
+* Check reports name the same old address the import replaces.
+* In-page confirmations instead of browser pop-ups.
+* Checks and history lists past address changes, imports and copies, with where the old address is still found.
+* Clearer disk space note, translated check titles, sign-out notice on the address change screen.
 
 = 0.2.1 =
 * Fetch a package straight from another site with a 30 minute link (Export > Create a link for another site, Import > Fetch from another site).

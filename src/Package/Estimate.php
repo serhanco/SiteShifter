@@ -55,14 +55,15 @@ class Estimate
         }
 
         if ($free === false) {
-            $rows[] = (new Result('disk_space', Result::WARN, 'Disk space', 'Free space could not be measured on this host. The export needs about ' . $h($need) . '.', 'Make sure the account has at least that much free.'))->toArray();
+            $rows[] = (new Result('disk_space', Result::WARN, 'Disk space', 'Free space could not be measured on this host. Building the package needs up to ' . $h($need) . ' of free space (the finished package is usually much smaller).', 'Make sure the account has at least that much free.'))->toArray();
         } elseif ($short) {
             $fixes = $o['media'] && $bytes['uploads'] > 0 && $free >= $noMediaNeed
                 ? 'Choose "without media" (needs about ' . $h($noMediaNeed) . ') and copy wp-content/uploads yourself, or free up space.'
                 : 'Free up space (old packages, backups, caches) or ask your host to raise the disk quota.';
-            $rows[] = (new Result('disk_space', Result::BLOCK, 'Disk space', 'The export needs about ' . $h($need) . ', only ' . $h((int) $free) . ' is free.', $fixes))->toArray();
+            $rows[] = (new Result('disk_space', Result::BLOCK, 'Disk space', 'Building the package needs up to ' . $h($need) . ' of free space, only ' . $h((int) $free) . ' is free.', $fixes))->toArray();
         } else {
-            $rows[] = (new Result('disk_space', Result::OK, 'Disk space', 'Needs about ' . $h($need) . ', ' . $h((int) $free) . ' is free.'))->toArray();
+            $rows[] = (new Result('disk_space', Result::OK, 'Disk space', 'Building the package needs up to ' . $h($need) . ' of free space, ' . $h((int) $free) . ' is free. '
+                . 'This is the room needed while working, not the package size: the finished package is compressed and usually much smaller.'))->toArray();
         }
 
         return [
