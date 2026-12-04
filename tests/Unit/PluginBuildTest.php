@@ -54,4 +54,22 @@ class PluginBuildTest extends TestCase
         preg_match('/^Stable tag:\s*(\S+)/m', file_get_contents($root . '/readme.txt'), $b);
         $this->assertSame($a[1], $b[1]);
     }
+
+    /** Windows and macOS see Client.php and client.php as one file: unzipping one overwrites the other. */
+    public function testNoTwoBuiltFilesDifferOnlyInCase(): void
+    {
+        $root = dirname(__DIR__, 2);
+        exec('php ' . escapeshellarg($root . '/bin/build-plugin.php') . ' 2>&1', $out, $rc);
+        $this->assertSame(0, $rc, implode("\n", $out));
+        $dir = $root . '/dist/siteshifter';
+        $seen = [];
+        $it = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::SELF_FIRST);
+        foreach ($it as $f) {
+            $rel = substr($f->getPathname(), strlen($dir) + 1);
+            $key = strtolower($rel);
+            $this->assertArrayNotHasKey($key, $seen, $rel . ' clashes with ' . ($seen[$key] ?? ''));
+            $seen[$key] = $rel;
+        }
+        $this->assertArrayHasKey('includes/cloud/google-client.php', $seen);
+    }
 }
