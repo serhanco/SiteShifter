@@ -20,5 +20,6 @@ class VersionTest extends TestCase
         $this->assertSame($header[1], $cli[1]);
         $this->assertSame($header[1], $installer[1]);
         $this->assertStringContainsString('= ' . $header[1] . ' =', file_get_contents($root . '/plugin/readme.txt'));
+        $this->assertStringContainsString('## ' . $header[1] . ' ', file_get_contents($root . '/CHANGELOG.md'));
     }
 }
