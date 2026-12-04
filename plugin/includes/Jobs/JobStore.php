@@ -120,7 +120,7 @@ class JobStore
     {
         $dir = $this->dir($job['id']);
         $tmp = $dir . '/' . self::STATE . '.' . bin2hex(random_bytes(4)) . '.tmp';
-        $json = json_encode($job, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR);
+        $json = wp_json_encode($job, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR);
         if ($json === false || file_put_contents($tmp, $json, LOCK_EX) !== strlen($json)) {
             @unlink($tmp);
             throw new \RuntimeException('Cannot save job state (disk full?).');

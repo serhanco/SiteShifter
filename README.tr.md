@@ -29,7 +29,7 @@ Gereksinimler: PHP 7.4 veya üstü, MySQL 5.7+ ya da MariaDB 10.4+ önerilir, Wo
 
 1. [Son sürümden](https://github.com/serhanco/SiteShifter/releases/latest) `siteshifter.zip` dosyasını indir.
 2. WordPress'te **Eklentiler > Yeni Ekle > Eklenti Yükle** yolunu izle, zip'i seç ve etkinleştir.
-3. Yönetim menüsünde **SiteShifter**'ı aç.
+3. **Araçlar > SiteShifter** sayfasını aç.
 
 Orada yapabileceklerin:
 

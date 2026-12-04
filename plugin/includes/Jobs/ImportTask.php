@@ -279,7 +279,7 @@ class ImportTask implements Task
         $tables = $db->tables($stage);
         $verifier = new Verifier($db);
         $manifest = $state['manifest'];
-        $newHost = (string) parse_url($this->env['home'], PHP_URL_HOST);
+        $newHost = (string) wp_parse_url($this->env['home'], PHP_URL_HOST);
         $hosts = array_values(array_filter(array_unique(Manifest::oldHosts($manifest)), static function ($h) use ($newHost) {
             return $h !== $newHost;
         }));
@@ -436,7 +436,7 @@ class ImportTask implements Task
 
     private function writeSwap(array $record)
     {
-        if (file_put_contents($this->dir . '/swap.json', json_encode($record, JSON_UNESCAPED_SLASHES), LOCK_EX) === false) {
+        if (file_put_contents($this->dir . '/swap.json', wp_json_encode($record, JSON_UNESCAPED_SLASHES), LOCK_EX) === false) {
             throw new \RuntimeException('Cannot save the swap record (disk is full?).');
         }
     }

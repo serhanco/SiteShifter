@@ -29,7 +29,7 @@ Requirements: PHP 7.4 or newer, MySQL 5.7+ or MariaDB 10.4+ recommended, WordPre
 
 1. Download `siteshifter.zip` from the [latest release](https://github.com/serhanco/SiteShifter/releases/latest).
 2. In WordPress go to **Plugins > Add New > Upload Plugin**, choose the zip and activate it.
-3. Open **SiteShifter** in the admin menu.
+3. Open **Tools > SiteShifter**.
 
 What you can do there:
 

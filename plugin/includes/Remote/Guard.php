@@ -106,7 +106,7 @@ class Guard
             $result = $fn($d);
             ftruncate($fh, 0);
             rewind($fh);
-            fwrite($fh, self::GUARD . json_encode($d));
+            fwrite($fh, self::GUARD . wp_json_encode($d));
             fflush($fh);
 
             return $result;

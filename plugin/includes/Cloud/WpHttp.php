@@ -5,7 +5,7 @@
 
 namespace SiteShifter\Plugin\Cloud;
 
-use SiteShifter\Transfer\CurlClient;
+use SiteShifter\Transfer\FileSlice;
 use SiteShifter\Transfer\HttpClient;
 
 defined('ABSPATH') || exit;
@@ -16,7 +16,7 @@ class WpHttp implements HttpClient
     public function request($method, $url, array $headers = [], $body = null, $toFile = null)
     {
         if (is_array($body)) {
-            $body = CurlClient::slice($body);
+            $body = FileSlice::read($body);
         }
         $args = ['method' => $method, 'headers' => $headers, 'timeout' => 120, 'redirection' => 0];
         if ($body !== null) {

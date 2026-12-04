@@ -2,4 +2,4 @@
 /build/
 .phpunit.result.cache
 /dist/
-/plugin/includes/Cloud/client.php
+/plugin/includes/Cloud/google-client.php

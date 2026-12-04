@@ -64,11 +64,6 @@ class CurlClient implements HttpClient
     /** Reads the part of a file a request sends. */
     public static function slice(array $spec)
     {
-        $data = @file_get_contents($spec['file'], false, null, (int) $spec['offset'], (int) $spec['length']);
-        if ($data === false || strlen($data) !== (int) $spec['length']) {
-            throw new TransferError('Cannot read the package file.');
-        }
-
-        return $data;
+        return FileSlice::read($spec);
     }
 }

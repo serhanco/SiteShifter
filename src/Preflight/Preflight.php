@@ -185,7 +185,7 @@ class Preflight
         }
 
         // Privileges: try the statements the import really runs.
-        $probeTable = 'siteshifter_probe_' . substr(md5((string) mt_rand()), 0, 6);
+        $probeTable = 'siteshifter_probe_' . bin2hex(random_bytes(3));
         try {
             $db->exec('CREATE TABLE ' . Connection::ident($probeTable) . ' (id int PRIMARY KEY, v text)');
             $db->exec('ALTER TABLE ' . Connection::ident($probeTable) . ' ADD COLUMN w int');

@@ -43,3 +43,55 @@ jobs:
           SS_DB_PASS: root
       - run: php bin/build-installer.php
       - run: php bin/build-plugin.php
+
+  plugin-check:
+    # The checks wordpress.org runs on submitted plugins, on the built plugin.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, zip
+          coverage: none
+      - run: composer install --no-progress --no-dev
+      - run: php bin/build-plugin.php
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: dist/siteshifter
+          slug: siteshifter
+          # Ignored on purpose, everything else must pass:
+          # - Exception messages are never printed as HTML: the admin screens show them with textContent
+          #   (assets/job-runner.js) or esc_html(), and the CLI and installer print plain text.
+          # - A migration tool streams multi-gigabyte files in pieces and renames whole folders in one step;
+          #   WP_Filesystem cannot do either, and on FTP-based setups it would not reach the same files.
+          # - It opens its own mysqli connection to build staging tables and switch them with one RENAME TABLE,
+          #   which $wpdb cannot do safely while the site is being replaced.
+          # - The shared core also runs without WordPress (CLI, installer.php), so it uses parse_url (PHP 7.4+
+          #   is consistent) and curl for the live site check that follows redirects one by one.
+          ignore-codes: |
+            WordPress.Security.EscapeOutput.ExceptionNotEscaped
+            WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+            WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+            WordPress.WP.AlternativeFunctions.file_system_operations_fread
+            WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
+            WordPress.WP.AlternativeFunctions.file_system_operations_mkdir
+            WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+            WordPress.WP.AlternativeFunctions.file_system_operations_readfile
+            WordPress.WP.AlternativeFunctions.file_system_operations_chmod
+            WordPress.WP.AlternativeFunctions.file_system_operations_is_writable
+            WordPress.WP.AlternativeFunctions.unlink_unlink
+            WordPress.WP.AlternativeFunctions.rename_rename
+            WordPress.WP.AlternativeFunctions.parse_url_parse_url
+            WordPress.WP.AlternativeFunctions.curl_curl_init
+            WordPress.WP.AlternativeFunctions.curl_curl_setopt_array
+            WordPress.WP.AlternativeFunctions.curl_curl_exec
+            WordPress.WP.AlternativeFunctions.curl_curl_close
+            WordPress.WP.AlternativeFunctions.curl_curl_getinfo
+            WordPress.WP.AlternativeFunctions.curl_curl_errno
+            WordPress.WP.AlternativeFunctions.curl_curl_error
+            WordPress.DB.RestrictedFunctions.mysql_mysqli_report
+            WordPress.DB.RestrictedFunctions.mysql_mysqli_init
+            WordPress.DB.RestrictedFunctions.mysql_mysqli_connect_error
+            WordPress.DB.RestrictedFunctions.mysql_mysqli_connect_errno
