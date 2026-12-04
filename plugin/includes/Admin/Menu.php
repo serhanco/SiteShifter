@@ -101,6 +101,7 @@ class Menu
             'ajaxNonce' => wp_create_nonce(\SiteShifter\Plugin\Rest\Routes::NONCE),
             'importUrl' => esc_url_raw(add_query_arg(['page' => self::SLUG, 'tab' => 'import'], admin_url('tools.php'))),
             'i18n' => [
+                /* translators: %d: attempt number */
                 'retrying' => __('Connection problem, trying again (%d)…', 'siteshifter'),
                 'badReply' => __('The server sent an unexpected reply (a firewall or cache may be in the way).', 'siteshifter'),
                 'done' => __('Finished.', 'siteshifter'),
@@ -126,6 +127,7 @@ class Menu
                 'chooseFile' => __('Choose a .zip file first.', 'siteshifter'),
                 'uploading' => __('Uploading…', 'siteshifter'),
                 'uploaded' => __('Uploaded and verified.', 'siteshifter'),
+                /* translators: 1: source address, 2: date, 3: WordPress version, 4: number of tables, 5: what the package contains */
                 'summary' => __('Package from %1$s, %2$s, WordPress %3$s, %4$s tables, scope: %5$s', 'siteshifter'),
                 'noPackages' => __('There are no packages on this server.', 'siteshifter'),
                 'colDate' => __('Created', 'siteshifter'),

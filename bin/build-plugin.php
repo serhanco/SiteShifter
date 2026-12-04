@@ -50,6 +50,8 @@ ss_copy($root . '/plugin', $out, 'ss_prefix'); // plugin code refers to the core
 // The core's CLI front-end is not needed inside WordPress.
 ss_copy($root . '/src', $out . '/core', 'ss_prefix');
 ss_rrmdir($out . '/core/Cli');
+// WordPress sends requests through its own HTTP API (Cloud\WpHttp); the curl client is for the CLI and installer.
+@unlink($out . '/core/Transfer/CurlClient.php');
 copy($root . '/LICENSE', $out . '/LICENSE.txt');
 
 // The Google OAuth client this build connects Drive with. It names the app only: every person signs in

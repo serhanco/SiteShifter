@@ -52,7 +52,7 @@ class Download
     /** A readable file name that reveals nothing but the site host and date. */
     public static function filename($home, $time)
     {
-        $host = parse_url((string) $home, PHP_URL_HOST);
+        $host = wp_parse_url((string) $home, PHP_URL_HOST);
         $host = preg_replace('/[^a-z0-9.-]+/i', '-', (string) $host);
 
         return 'siteshifter-' . ($host !== '' ? $host . '-' : '') . gmdate('Ymd-His', $time) . '.zip';

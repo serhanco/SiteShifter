@@ -58,11 +58,13 @@ class Probe
 
     public function serverSoftware(): string
     {
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- server name/address, only compared or shown escaped.
         return (string) ($_SERVER['SERVER_SOFTWARE'] ?? (PHP_SAPI === 'cli' ? 'cli' : ''));
     }
 
     public function serverAddress(): string
     {
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- server name/address, only compared or shown escaped.
         return (string) ($_SERVER['SERVER_ADDR'] ?? '');
     }
 

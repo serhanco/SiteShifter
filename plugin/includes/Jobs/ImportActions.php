@@ -50,7 +50,7 @@ class ImportActions
         (new FileSwap('', '', ''))->undo($swap['files']);
         DbSwap::drop($db, $db->tables($swap['stage_prefix'])); // the imported tables are no longer needed
         $swap['state'] = 'undone';
-        file_put_contents($dir . '/swap.json', json_encode($swap, JSON_UNESCAPED_SLASHES), LOCK_EX);
+        file_put_contents($dir . '/swap.json', wp_json_encode($swap, JSON_UNESCAPED_SLASHES), LOCK_EX);
         if ($this->after) {
             call_user_func($this->after);
         }
@@ -72,7 +72,7 @@ class ImportActions
         self::removeTree($dir . '/aside');
         self::removeTree($dir . '/stage');
         $swap['state'] = 'discarded';
-        file_put_contents($dir . '/swap.json', json_encode($swap, JSON_UNESCAPED_SLASHES), LOCK_EX);
+        file_put_contents($dir . '/swap.json', wp_json_encode($swap, JSON_UNESCAPED_SLASHES), LOCK_EX);
 
         return ['discarded' => true];
     }

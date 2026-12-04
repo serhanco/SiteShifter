@@ -109,7 +109,7 @@ class ExportTask implements Task
         if ($state['phase'] === 'pieces') {
             $state['pieces'] = Pieces::run($state['pieces'], $deadline);
             if ($state['pieces']['done']) {
-                file_put_contents($this->piecesFile(), json_encode(Pieces::listing($state['pieces'])));
+                file_put_contents($this->piecesFile(), wp_json_encode(Pieces::listing($state['pieces'])));
                 $state['pieces'] = null;
                 $state['phase'] = 'done';
                 $state['done'] = true;

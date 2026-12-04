@@ -90,6 +90,7 @@ class ServerFiles
 
     private static function isApacheLike(): bool
     {
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- server name/address, only compared or shown escaped.
         $software = strtolower((string) ($_SERVER['SERVER_SOFTWARE'] ?? ''));
 
         return strpos($software, 'apache') !== false || strpos($software, 'litespeed') !== false;

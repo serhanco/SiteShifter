@@ -47,3 +47,8 @@ require_once SITESHIFTER_DIR . 'includes/Autoloader.php';
 add_action('plugins_loaded', static function () {
     \SiteShifter\Plugin\Plugin::boot();
 });
+
+// The daily package clean-up starts again from the saved setting when the plugin is next active.
+register_deactivation_hook(__FILE__, static function () {
+    wp_clear_scheduled_hook('siteshifter_prune');
+});

@@ -211,6 +211,7 @@ msgstr ""
 msgid "Connected to Google Drive as %s."
 msgstr ""
 
+#. translators: %d: attempt number
 #: plugin/includes/Admin/Menu.php
 #, php-format
 msgid "Connection problem, trying again (%d)…"
@@ -666,6 +667,7 @@ msgstr ""
 msgid "Package file"
 msgstr ""
 
+#. translators: 1: source address, 2: date, 3: WordPress version, 4: number of tables, 5: what the package contains
 #: plugin/includes/Admin/Menu.php
 #, php-format
 msgid "Package from %1$s, %2$s, WordPress %3$s, %4$s tables, scope: %5$s"

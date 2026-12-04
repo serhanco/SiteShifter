@@ -224,7 +224,7 @@ class Incoming
 
     private function writeMeta($id, array $meta)
     {
-        file_put_contents($this->dir() . '/' . $id . '.json', json_encode($meta, JSON_UNESCAPED_UNICODE), LOCK_EX);
+        file_put_contents($this->dir() . '/' . $id . '.json', wp_json_encode($meta, JSON_UNESCAPED_UNICODE), LOCK_EX);
     }
 
     private static function cleanName($name)

@@ -46,8 +46,8 @@ class AddressChangeTask implements Task
     /** Why these two addresses cannot be swapped safely, or '' when fine. */
     public static function problem($old, $new)
     {
-        $o = parse_url(trim($old));
-        $n = parse_url(trim($new));
+        $o = wp_parse_url(trim($old));
+        $n = wp_parse_url(trim($new));
         if (empty($o['host']) || empty($n['host']) || !in_array(strtolower($n['scheme'] ?? ''), ['http', 'https'], true)) {
             return 'Both addresses must start with http:// or https:// and contain a host name.';
         }
