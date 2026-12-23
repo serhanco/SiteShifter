@@ -111,6 +111,26 @@ class PreflightTest extends TestCase
         $this->assertSame(Result::WARN, $this->level($p, 'upload_limit', $ctx + ['browser_upload' => true]));
     }
 
+    public function testUnlimitedPostSizeStillRespectsTheFileLimit(): void
+    {
+        $p = new FakeProbe();
+        $p->ini['post_max_size'] = '0';
+        $ctx = ['browser_upload' => true, 'package_bytes' => 8 * 1024 ** 2];
+        $this->assertNull((new Preflight($p))->run($ctx)->get('upload_limit'));
+
+        $p->ini['upload_max_filesize'] = '4M';
+        $this->assertSame(Result::WARN, $this->level($p, 'upload_limit', $ctx));
+    }
+
+    public function testMissingFileLimitDoesNotHideThePostLimit(): void
+    {
+        $p = new FakeProbe();
+        $p->ini['upload_max_filesize'] = '';
+        $p->ini['post_max_size'] = '4M';
+        $ctx = ['browser_upload' => true, 'package_bytes' => 8 * 1024 ** 2];
+        $this->assertSame(Result::WARN, $this->level($p, 'upload_limit', $ctx));
+    }
+
     public function testExistingWordPressWarns(): void
     {
         $p = new FakeProbe();
