@@ -133,7 +133,12 @@ class Preflight
 
         // Upload limits only matter when the package goes through the browser.
         if (!empty($ctx['browser_upload']) && !empty($ctx['package_bytes'])) {
-            $limit = min(self::bytes((string) $this->probe->ini('upload_max_filesize')), self::bytes((string) $this->probe->ini('post_max_size')));
+            $limit = self::bytes((string) $this->probe->ini('upload_max_filesize'));
+            $postLimit = self::bytes((string) $this->probe->ini('post_max_size'));
+            // A zero post_max_size leaves multipart uploads uncapped by the POST limit.
+            if ($postLimit > 0 && ($limit === -1 || $postLimit < $limit)) {
+                $limit = $postLimit;
+            }
             if ($limit !== -1 && $limit < $ctx['package_bytes']) {
                 $r->add(new Result('upload_limit', Result::WARN, 'Upload limit', 'The package (' . self::human((int) $ctx['package_bytes']) . ') is larger than the upload limit (' . self::human($limit) . ').', 'Upload the files by FTP / File Manager into the site folder instead; the installer will find them there.'));
             }
